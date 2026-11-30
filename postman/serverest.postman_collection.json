@@ -1,0 +1,1150 @@
+{
+  "info": {
+    "_postman_id": "e8911501-dfc5-5ff1-8148-61877af608ab",
+    "name": "ServeRest · Passa no caixa?",
+    "description": "Jornada de compra ponta a ponta na API ServeRest: abre a loja, atende o cliente, confere o estoque antes e depois de cada operação e apaga tudo no final. Rode em ordem: cada requisição guarda em variável o que a próxima precisa.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 · Abrindo a loja",
+      "description": "Cria o administrador, faz login e põe um produto na prateleira. Cada passo guarda o que o próximo precisa.",
+      "item": [
+        {
+          "id": "0bfc2d79-9711-5158-ae46-1b1cbd84bc5a",
+          "name": "PN-LOJA-001 · Cadastrar o administrador",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "description": "Toda loja começa com alguém de crachá. Gero um e-mail único a cada rodada pra nunca esbarrar em lixo de execução anterior.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Admin Newman\",\n  \"email\": \"{{emailAdmin}}\",\n  \"password\": \"{{senha}}\",\n  \"administrador\": \"true\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sufixo = Date.now();",
+                  "pm.collectionVariables.set('emailAdmin', `admin.${sufixo}@qa-newman.com.br`);",
+                  "pm.collectionVariables.set('emailCliente', `cliente.${sufixo}@qa-newman.com.br`);",
+                  "pm.collectionVariables.set('nomeProduto', `Teclado Newman ${sufixo}`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('mensagem de cadastro', () => pm.expect(pm.response.json().message).to.eql('Cadastro realizado com sucesso'));",
+                  "pm.test('devolve um _id', () => pm.expect(pm.response.json()._id).to.be.a('string').with.lengthOf(16));",
+                  "pm.collectionVariables.set('adminId', pm.response.json()._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "2d415f21-16b2-579e-9797-a9df7f220254",
+          "name": "PN-LOJA-002 · Login do administrador",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "description": "Login com o admin recém-criado. O token sai daqui e vai pra uma variável: as próximas requisições pegam carona nele.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailAdmin}}\",\n  \"password\": \"{{senha}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const token = pm.response.json().authorization;",
+                  "pm.test('token no formato Bearer', () => pm.expect(token).to.match(/^Bearer \\S+$/));",
+                  "pm.collectionVariables.set('tokenAdmin', token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "9e6db696-1fad-58c5-9571-339cf405b0b7",
+          "name": "PN-LOJA-003 · Cadastrar um produto com 10 no estoque",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/produtos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos"
+              ]
+            },
+            "description": "Coloco 10 unidades de um teclado na prateleira, a R$ 120. Esses números vão ser cobrados lá no caixa.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"{{nomeProduto}}\",\n  \"preco\": 120,\n  \"descricao\": \"Produto criado pela coleção Newman\",\n  \"quantidade\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('mensagem de cadastro', () => pm.expect(pm.response.json().message).to.eql('Cadastro realizado com sucesso'));",
+                  "pm.collectionVariables.set('produtoId', pm.response.json()._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "0fb5322a-04d1-5abe-9e11-845dccf73838",
+          "name": "PN-LOJA-004 · O produto aparece na vitrine do jeito que foi cadastrado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos/{{produtoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos",
+                "{{produtoId}}"
+              ]
+            },
+            "description": "Busco o produto pelo ID e confiro nome, preço e estoque. Cadastrar é fácil, quero ver se gravou certo."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const p = pm.response.json();",
+                  "pm.test('nome igual ao enviado', () => pm.expect(p.nome).to.eql(pm.collectionVariables.get('nomeProduto')));",
+                  "pm.test('preço 120 e estoque 10', () => pm.expect([p.preco, p.quantidade]).to.eql([120, 10]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2 · Chega o cliente",
+      "description": "Cadastro e login do cliente, com as portas que ele não pode abrir.",
+      "item": [
+        {
+          "id": "22914b0d-72db-561f-84bc-f9cf2135e8b0",
+          "name": "PN-CLI-001 · Cadastrar o cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "description": "Um cliente comum, sem crachá de administrador. Ele vai às compras daqui a pouco.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Cliente Newman\",\n  \"email\": \"{{emailCliente}}\",\n  \"password\": \"{{senha}}\",\n  \"administrador\": \"false\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('clienteId', pm.response.json()._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "0cbf6cb8-7519-564e-8620-f71d4aa0e46f",
+          "name": "PN-CLI-002 · Senha errada não entra",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "description": "Erro a senha de propósito. A API tem que dizer não sem entregar token de consolação.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailCliente}}\",\n  \"password\": \"senha-errada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401', () => pm.response.to.have.status(401));",
+                  "pm.test('mensagem de credencial inválida', () => pm.expect(pm.response.json().message).to.eql('Email e/ou senha inválidos'));",
+                  "pm.test('nenhum token na resposta', () => pm.expect(pm.response.json()).to.not.have.property('authorization'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "c4404f62-0fb8-5952-8a7a-296a82447c09",
+          "name": "PN-CLI-003 · Login do cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "description": "Agora com a senha certa. O token do cliente vai pra outra variável, separado do token do admin.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailCliente}}\",\n  \"password\": \"{{senha}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('mensagem de login', () => pm.expect(pm.response.json().message).to.eql('Login realizado com sucesso'));",
+                  "pm.collectionVariables.set('tokenCliente', pm.response.json().authorization);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "15b4ab74-aaa0-5964-884a-e2537fc6ae7d",
+          "name": "PN-CLI-004 · Cliente não cadastra produto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{tokenCliente}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/produtos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos"
+              ]
+            },
+            "description": "Cliente querendo virar lojista no grito. A API responde 403 e o catálogo fica como estava.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Produto pirata {{$timestamp}}\",\n  \"preco\": 1,\n  \"descricao\": \"não deveria existir\",\n  \"quantidade\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 403', () => pm.response.to.have.status(403));",
+                  "pm.test('rota exclusiva para administradores', () => pm.expect(pm.response.json().message).to.eql('Rota exclusiva para administradores'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "2dc0f41c-d25b-5ae1-90b7-90539c97ac3a",
+          "name": "PN-CLI-005 · Sem token, sem carrinho",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/carrinhos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carrinhos"
+              ]
+            },
+            "description": "Tento abrir carrinho sem token nenhum. Loja sem porta não é loja.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"produtos\": [\n    {\n      \"idProduto\": \"{{produtoId}}\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401', () => pm.response.to.have.status(401));",
+                  "pm.test('mensagem de token ausente', () => pm.expect(pm.response.json().message).to.include('Token de acesso ausente'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3 · Carrinho e caixa",
+      "description": "O coração da coleção: o estoque é lido antes e depois de cada operação.",
+      "item": [
+        {
+          "id": "f13be87f-619a-5898-a629-c613794ed8e2",
+          "name": "PN-COMP-001 · Estoque antes da compra",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos/{{produtoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos",
+                "{{produtoId}}"
+              ]
+            },
+            "description": "Antes de mexer em qualquer coisa, anoto quanto tem na prateleira. Sem esse número não dá pra provar nada depois."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const qtd = pm.response.json().quantidade;",
+                  "pm.test(`estoque antes: ${qtd}`, () => pm.expect(qtd).to.eql(10));",
+                  "pm.collectionVariables.set('estoqueAntes', qtd);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "f228e3f3-d6e5-5eb4-8b60-9671566e0b93",
+          "name": "PN-COMP-002 · Carrinho com 3 teclados",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{tokenCliente}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/carrinhos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carrinhos"
+              ]
+            },
+            "description": "O cliente coloca 3 unidades no carrinho. Na ServeRest, o estoque é reservado já aqui.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"produtos\": [\n    {\n      \"idProduto\": \"{{produtoId}}\",\n      \"quantidade\": 3\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('carrinhoId', pm.response.json()._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ec01575a-4d6b-5df1-be22-245e7f62ba50",
+          "name": "PN-COMP-003 · O estoque baixou exatamente 3",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos/{{produtoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos",
+                "{{produtoId}}"
+              ]
+            },
+            "description": "Leio o estoque de novo. Tem que ser o de antes menos 3. Nem 2, nem 4."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const antes = Number(pm.collectionVariables.get('estoqueAntes'));",
+                  "const depois = pm.response.json().quantidade;",
+                  "pm.test(`estoque depois: ${depois} (antes ${antes})`, () => pm.expect(depois).to.eql(antes - 3));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "87052ea7-2408-5030-9d43-61b4fa34e8bb",
+          "name": "PN-COMP-004 · O carrinho fecha a conta",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carrinhos/{{carrinhoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carrinhos",
+                "{{carrinhoId}}"
+              ]
+            },
+            "description": "Busco o carrinho e confiro a matemática: 3 × R$ 120 tem que dar R$ 360. Calculadora não aceita desaforo."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const c = pm.response.json();",
+                  "pm.test('quantidade total 3', () => pm.expect(c.quantidadeTotal).to.eql(3));",
+                  "pm.test('preço total 360', () => pm.expect(c.precoTotal).to.eql(360));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "75d2b3d2-4289-5867-849c-6431e214a25c",
+          "name": "PN-COMP-005 · Segundo carrinho é recusado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{tokenCliente}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/carrinhos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carrinhos"
+              ]
+            },
+            "description": "O mesmo cliente tenta abrir outro carrinho. Regra da casa: um por vez.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"produtos\": [\n    {\n      \"idProduto\": \"{{produtoId}}\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('mensagem de carrinho único', () => pm.expect(pm.response.json().message).to.eql('Não é permitido ter mais de 1 carrinho'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "2a2a82cc-011d-51a5-bb9a-64643289fc3d",
+          "name": "PN-COMP-006 · Passa no caixa",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{tokenCliente}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/carrinhos/concluir-compra",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carrinhos",
+                "concluir-compra"
+              ]
+            },
+            "description": "Concluo a compra. O carrinho some e o dinheiro (imaginário) entra."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('registro excluído', () => pm.expect(pm.response.json().message).to.eql('Registro excluído com sucesso'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "9c238d29-7126-5587-91d9-59b32eef1a46",
+          "name": "PN-COMP-007 · Depois do caixa, a baixa fica",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos/{{produtoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos",
+                "{{produtoId}}"
+              ]
+            },
+            "description": "Estoque de novo: tem que continuar 3 a menos. Se voltasse, a loja estaria dando teclado de graça."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const antes = Number(pm.collectionVariables.get('estoqueAntes'));",
+                  "const agora = pm.response.json().quantidade;",
+                  "pm.test(`estoque depois do caixa: ${agora}`, () => pm.expect(agora).to.eql(antes - 3));",
+                  "pm.collectionVariables.set('estoqueAntes', agora);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4 · Arrependimento",
+      "description": "O cliente desiste da compra: o estoque tem que voltar inteiro.",
+      "item": [
+        {
+          "id": "4ff819b0-ed03-5819-aca4-aa03702f32e1",
+          "name": "PN-VOLTA-001 · Carrinho novo com 2 teclados",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{tokenCliente}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/carrinhos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carrinhos"
+              ]
+            },
+            "description": "Bateu o arrependimento antes mesmo de pagar. Mas primeiro, o carrinho.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"produtos\": [\n    {\n      \"idProduto\": \"{{produtoId}}\",\n      \"quantidade\": 2\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "7c47bd8d-bd3c-52ba-92ad-5dfc0a22e07f",
+          "name": "PN-VOLTA-002 · Reservou 2 do estoque",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos/{{produtoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos",
+                "{{produtoId}}"
+              ]
+            },
+            "description": "Confiro a reserva: 2 a menos na prateleira."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const antes = Number(pm.collectionVariables.get('estoqueAntes'));",
+                  "const agora = pm.response.json().quantidade;",
+                  "pm.test(`estoque com o carrinho: ${agora} (antes ${antes})`, () => pm.expect(agora).to.eql(antes - 2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "bb620445-1b88-56ac-9fc2-82e40bbc0e7d",
+          "name": "PN-VOLTA-003 · Cancela a compra",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{tokenCliente}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/carrinhos/cancelar-compra",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carrinhos",
+                "cancelar-compra"
+              ]
+            },
+            "description": "Desisto. A API diz que reabasteceu o estoque, mas eu confiro no próximo passo."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('avisa que reabasteceu', () => pm.expect(pm.response.json().message).to.include('Estoque dos produtos reabastecido'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "772987a9-3542-50ae-91db-71aeb40a3784",
+          "name": "PN-VOLTA-004 · O estoque voltou inteiro",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos/{{produtoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos",
+                "{{produtoId}}"
+              ]
+            },
+            "description": "Voltou exatamente ao saldo de antes do carrinho. Promessa conferida."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const antes = Number(pm.collectionVariables.get('estoqueAntes'));",
+                  "const agora = pm.response.json().quantidade;",
+                  "pm.test(`estoque devolvido: ${agora}`, () => pm.expect(agora).to.eql(antes));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "8708a7a7-5cc8-5546-98f0-f0b8053778e4",
+          "name": "PN-VOLTA-005 · Pedir mais do que tem é recusado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{tokenCliente}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/carrinhos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carrinhos"
+              ]
+            },
+            "description": "Peço 999 teclados. A API recusa e, mais importante, não reserva nada.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"produtos\": [\n    {\n      \"idProduto\": \"{{produtoId}}\",\n      \"quantidade\": 999\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('quantidade insuficiente', () => pm.expect(pm.response.json().message).to.eql('Produto não possui quantidade suficiente'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5 · Contrato e faxina",
+      "description": "Confere o formato da resposta e apaga tudo o que a coleção criou.",
+      "item": [
+        {
+          "id": "c4ff824f-df99-50b2-be8b-d19da4f6a10a",
+          "name": "PN-FIM-001 · A lista de produtos segue o contrato",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtos?_id={{produtoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos?_id={{produtoId}}"
+              ]
+            },
+            "description": "Valido a resposta com JSON Schema direto no Postman: campos obrigatórios, tipos e nada de campo surpresa."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const schema = {",
+                  "  type: 'object',",
+                  "  required: ['quantidade', 'produtos'],",
+                  "  properties: {",
+                  "    quantidade: { type: 'integer', minimum: 0 },",
+                  "    produtos: {",
+                  "      type: 'array',",
+                  "      items: {",
+                  "        type: 'object',",
+                  "        required: ['nome', 'preco', 'descricao', 'quantidade', '_id'],",
+                  "        additionalProperties: false,",
+                  "        properties: {",
+                  "          nome: { type: 'string' },",
+                  "          preco: { type: 'integer', minimum: 1 },",
+                  "          descricao: { type: 'string' },",
+                  "          quantidade: { type: 'integer', minimum: 0 },",
+                  "          _id: { type: 'string', pattern: '^[A-Za-z0-9]{16}$' }",
+                  "        }",
+                  "      }",
+                  "    }",
+                  "  }",
+                  "};",
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('resposta segue o JSON Schema', () => pm.response.to.have.jsonSchema(schema));",
+                  "pm.test('filtro trouxe só o produto da rodada', () => pm.expect(pm.response.json().quantidade).to.eql(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "d159f052-97cc-5bb8-b88c-94c6f2d10b3d",
+          "name": "PN-FIM-002 · Excluir o produto",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/produtos/{{produtoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produtos",
+                "{{produtoId}}"
+              ]
+            },
+            "description": "Hora da faxina: o produto sai da prateleira. Sem carrinho aberto, a API deixa."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('registro excluído', () => pm.expect(pm.response.json().message).to.eql('Registro excluído com sucesso'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "713e97b3-77d1-5e93-b500-95fd18c6e692",
+          "name": "PN-FIM-003 · Excluir o cliente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{clienteId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{clienteId}}"
+              ]
+            },
+            "description": "O cliente vai embora. Carrinho já foi concluído, então nada impede."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('registro excluído', () => pm.expect(pm.response.json().message).to.eql('Registro excluído com sucesso'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "a9591571-9d7b-59ed-88e9-43d91e1fbb27",
+          "name": "PN-FIM-004 · Excluir o administrador",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{adminId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{adminId}}"
+              ]
+            },
+            "description": "Por último, quem abriu a loja apaga a luz."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "349bd51e-d9ba-5bdf-9f08-a97293cc5dc4",
+          "name": "PN-FIM-005 · Não sobrou ninguém",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{adminId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{adminId}}"
+              ]
+            },
+            "description": "Procuro o admin de novo. Tem que dar \"Usuário não encontrado\": a rodada não deixa lixo pra próxima."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('usuário não encontrado', () => pm.expect(pm.response.json().message).to.eql('Usuário não encontrado'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// vale para todas as requisições: nenhuma resposta pode passar do limite do ambiente",
+          "const limite = Number(pm.environment.get('limiteMs') || 1000);",
+          "pm.test(`responde em menos de ${limite} ms`, () => pm.expect(pm.response.responseTime).to.be.below(limite));"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "senha",
+      "value": "senha-de-teste-123"
+    },
+    {
+      "key": "emailAdmin",
+      "value": ""
+    },
+    {
+      "key": "emailCliente",
+      "value": ""
+    },
+    {
+      "key": "nomeProduto",
+      "value": ""
+    },
+    {
+      "key": "adminId",
+      "value": ""
+    },
+    {
+      "key": "tokenAdmin",
+      "value": ""
+    },
+    {
+      "key": "produtoId",
+      "value": ""
+    },
+    {
+      "key": "clienteId",
+      "value": ""
+    },
+    {
+      "key": "tokenCliente",
+      "value": ""
+    },
+    {
+      "key": "carrinhoId",
+      "value": ""
+    },
+    {
+      "key": "estoqueAntes",
+      "value": ""
+    }
+  ]
+}

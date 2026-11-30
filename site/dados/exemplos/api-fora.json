@@ -1,0 +1,518 @@
+{
+  "schema": 1,
+  "projeto": "postman",
+  "executadoEm": "RECENTE",
+  "duracaoSegundos": 0.98,
+  "commit": "exemplo",
+  "relatorioUrl": "https://github.com/felipeccguimaraes003-png/serverest-postman-newman",
+  "ambiente": {
+    "api": "ServeRest (Docker local)",
+    "baseUrl": "http://localhost:3000",
+    "ferramenta": "newman"
+  },
+  "checagens": {
+    "total": 75,
+    "falhas": 0
+  },
+  "totais": {
+    "aprovados": 0,
+    "falhas": 26,
+    "ignorados": 0
+  },
+  "testes": [
+    {
+      "id": "PN-LOJA-001",
+      "nome": "Cadastrar o administrador",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em POST /usuarios: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/usuarios",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Toda loja começa com alguém de crachá. Gero um e-mail único a cada rodada pra nunca esbarrar em lixo de execução anterior."
+    },
+    {
+      "id": "PN-LOJA-002",
+      "nome": "Login do administrador",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em POST /login: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/login",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Login com o admin recém-criado. O token sai daqui e vai pra uma variável: as próximas requisições pegam carona nele."
+    },
+    {
+      "id": "PN-LOJA-003",
+      "nome": "Cadastrar um produto com 10 no estoque",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em POST /produtos: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/produtos",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Coloco 10 unidades de um teclado na prateleira, a R$ 120. Esses números vão ser cobrados lá no caixa."
+    },
+    {
+      "id": "PN-LOJA-004",
+      "nome": "O produto aparece na vitrine do jeito que foi cadastrado",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em GET /produtos/jW1SyYAhc7JUBXVl: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "GET",
+          "rota": "/produtos/jW1SyYAhc7JUBXVl",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Busco o produto pelo ID e confiro nome, preço e estoque. Cadastrar é fácil, quero ver se gravou certo."
+    },
+    {
+      "id": "PN-CLI-001",
+      "nome": "Cadastrar o cliente",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em POST /usuarios: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/usuarios",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Um cliente comum, sem crachá de administrador. Ele vai às compras daqui a pouco."
+    },
+    {
+      "id": "PN-CLI-002",
+      "nome": "Senha errada não entra",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em POST /login: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/login",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Erro a senha de propósito. A API tem que dizer não sem entregar token de consolação."
+    },
+    {
+      "id": "PN-CLI-003",
+      "nome": "Login do cliente",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em POST /login: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/login",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Agora com a senha certa. O token do cliente vai pra outra variável, separado do token do admin."
+    },
+    {
+      "id": "PN-CLI-004",
+      "nome": "Cliente não cadastra produto",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em POST /produtos: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/produtos",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Cliente querendo virar lojista no grito. A API responde 403 e o catálogo fica como estava."
+    },
+    {
+      "id": "PN-CLI-005",
+      "nome": "Sem token, sem carrinho",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em POST /carrinhos: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/carrinhos",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Tento abrir carrinho sem token nenhum. Loja sem porta não é loja."
+    },
+    {
+      "id": "PN-COMP-001",
+      "nome": "Estoque antes da compra",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em GET /produtos/jW1SyYAhc7JUBXVl: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "GET",
+          "rota": "/produtos/jW1SyYAhc7JUBXVl",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Antes de mexer em qualquer coisa, anoto quanto tem na prateleira. Sem esse número não dá pra provar nada depois."
+    },
+    {
+      "id": "PN-COMP-002",
+      "nome": "Carrinho com 3 teclados",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em POST /carrinhos: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/carrinhos",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "O cliente coloca 3 unidades no carrinho. Na ServeRest, o estoque é reservado já aqui."
+    },
+    {
+      "id": "PN-COMP-003",
+      "nome": "O estoque baixou exatamente 3",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em GET /produtos/jW1SyYAhc7JUBXVl: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "GET",
+          "rota": "/produtos/jW1SyYAhc7JUBXVl",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Leio o estoque de novo. Tem que ser o de antes menos 3. Nem 2, nem 4."
+    },
+    {
+      "id": "PN-COMP-004",
+      "nome": "O carrinho fecha a conta",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em GET /carrinhos/HX4vQaITuynpikbC: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "GET",
+          "rota": "/carrinhos/HX4vQaITuynpikbC",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Busco o carrinho e confiro a matemática: 3 × R$ 120 tem que dar R$ 360. Calculadora não aceita desaforo."
+    },
+    {
+      "id": "PN-COMP-005",
+      "nome": "Segundo carrinho é recusado",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em POST /carrinhos: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/carrinhos",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "O mesmo cliente tenta abrir outro carrinho. Regra da casa: um por vez."
+    },
+    {
+      "id": "PN-COMP-006",
+      "nome": "Passa no caixa",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em DELETE /carrinhos/concluir-compra: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "DELETE",
+          "rota": "/carrinhos/concluir-compra",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Concluo a compra. O carrinho some e o dinheiro (imaginário) entra."
+    },
+    {
+      "id": "PN-COMP-007",
+      "nome": "Depois do caixa, a baixa fica",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em GET /produtos/jW1SyYAhc7JUBXVl: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "GET",
+          "rota": "/produtos/jW1SyYAhc7JUBXVl",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Estoque de novo: tem que continuar 3 a menos. Se voltasse, a loja estaria dando teclado de graça."
+    },
+    {
+      "id": "PN-VOLTA-001",
+      "nome": "Carrinho novo com 2 teclados",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em POST /carrinhos: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/carrinhos",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Bateu o arrependimento antes mesmo de pagar. Mas primeiro, o carrinho."
+    },
+    {
+      "id": "PN-VOLTA-002",
+      "nome": "Reservou 2 do estoque",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em GET /produtos/jW1SyYAhc7JUBXVl: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "GET",
+          "rota": "/produtos/jW1SyYAhc7JUBXVl",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Confiro a reserva: 2 a menos na prateleira."
+    },
+    {
+      "id": "PN-VOLTA-003",
+      "nome": "Cancela a compra",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em DELETE /carrinhos/cancelar-compra: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "DELETE",
+          "rota": "/carrinhos/cancelar-compra",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Desisto. A API diz que reabasteceu o estoque, mas eu confiro no próximo passo."
+    },
+    {
+      "id": "PN-VOLTA-004",
+      "nome": "O estoque voltou inteiro",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em GET /produtos/jW1SyYAhc7JUBXVl: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "GET",
+          "rota": "/produtos/jW1SyYAhc7JUBXVl",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Voltou exatamente ao saldo de antes do carrinho. Promessa conferida."
+    },
+    {
+      "id": "PN-VOLTA-005",
+      "nome": "Pedir mais do que tem é recusado",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em POST /carrinhos: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/carrinhos",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Peço 999 teclados. A API recusa e, mais importante, não reserva nada."
+    },
+    {
+      "id": "PN-FIM-001",
+      "nome": "A lista de produtos segue o contrato",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em GET /produtos?_id=jW1SyYAhc7JUBXVl: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "GET",
+          "rota": "/produtos?_id=jW1SyYAhc7JUBXVl",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Valido a resposta com JSON Schema direto no Postman: campos obrigatórios, tipos e nada de campo surpresa."
+    },
+    {
+      "id": "PN-FIM-002",
+      "nome": "Excluir o produto",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em DELETE /produtos/jW1SyYAhc7JUBXVl: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "DELETE",
+          "rota": "/produtos/jW1SyYAhc7JUBXVl",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Hora da faxina: o produto sai da prateleira. Sem carrinho aberto, a API deixa."
+    },
+    {
+      "id": "PN-FIM-003",
+      "nome": "Excluir o cliente",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em DELETE /usuarios/6xI6A0BYV3enl5V7: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "DELETE",
+          "rota": "/usuarios/6xI6A0BYV3enl5V7",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "O cliente vai embora. Carrinho já foi concluído, então nada impede."
+    },
+    {
+      "id": "PN-FIM-004",
+      "nome": "Excluir o administrador",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em DELETE /usuarios/EhktMtrLAiLivhuz: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "DELETE",
+          "rota": "/usuarios/EhktMtrLAiLivhuz",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Por último, quem abriu a loja apaga a luz."
+    },
+    {
+      "id": "PN-FIM-005",
+      "nome": "Não sobrou ninguém",
+      "status": "falha",
+      "categoria": "indisponibilidade",
+      "mensagem": "A API não respondeu em GET /usuarios/EhktMtrLAiLivhuz: connect ECONNREFUSED",
+      "duracaoMs": 0,
+      "chamadas": [
+        {
+          "metodo": "GET",
+          "rota": "/usuarios/EhktMtrLAiLivhuz",
+          "status": 0,
+          "ms": 0,
+          "fase": "teste"
+        }
+      ],
+      "notas": [],
+      "explicacao": "Procuro o admin de novo. Tem que dar \"Usuário não encontrado\": a rodada não deixa lixo pra próxima."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+name: Coleção Postman (Newman)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # a cada 3 dias, para o placar nunca ficar "antigo" (limite de 7 dias)
+    - cron: '0 9 */3 * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    services:
+      serverest:
+        image: paulogoncalvesbh/serverest:latest
+        ports:
+          - 3000:3000
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar o Newman e o relatório htmlextra
+        run: |
+          npm install -g newman@6 newman-reporter-htmlextra
+          echo "NEWMAN_VERSAO=newman $(newman --version)" >> "$GITHUB_ENV"
+
+      - name: Esperar a ServeRest subir
+        run: |
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3000/produtos > /dev/null && exit 0
+            sleep 2
+          done
+          echo "A ServeRest não respondeu" && exit 1
+
+      - name: Rodar a coleção
+        id: newman
+        continue-on-error: true
+        run: |
+          mkdir -p saida
+          newman run postman/serverest.postman_collection.json \
+            -e postman/local.postman_environment.json \
+            -r cli,json,htmlextra \
+            --reporter-json-export saida/newman.json \
+            --reporter-htmlextra-export site/relatorio.html \
+            --reporter-htmlextra-title "Passa no caixa? · ServeRest com Newman" \
+            --reporter-htmlextra-skipHeaders "Authorization"
+
+      # o site sai mesmo com falha: o placar mostra o GAME OVER com as requisições que quebraram
+      - name: Gerar o resultado.json da página
+        if: always()
+        env:
+          SERVEREST_VERSAO: ServeRest (Docker, imagem latest)
+        run: python tools/newman_para_resultado.py saida/newman.json site/resultado.json
+
+      - name: Guardar o site com o resultado
+        if: always()
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Marcar a execução como falha se alguma checagem falhou
+        if: steps.newman.outcome == 'failure'
+        run: exit 1
+
+  publicar:
+    needs: newman
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,617 @@
+{
+  "schema": 1,
+  "projeto": "postman",
+  "executadoEm": "RECENTE",
+  "duracaoSegundos": 0.98,
+  "commit": "exemplo",
+  "relatorioUrl": "https://github.com/felipeccguimaraes003-png/serverest-postman-newman",
+  "ambiente": {
+    "api": "ServeRest (Docker local)",
+    "baseUrl": "http://localhost:3000",
+    "ferramenta": "newman"
+  },
+  "checagens": {
+    "total": 75,
+    "falhas": 0
+  },
+  "totais": {
+    "aprovados": 25,
+    "falhas": 0,
+    "ignorados": 1
+  },
+  "testes": [
+    {
+      "id": "PN-LOJA-001",
+      "nome": "Cadastrar o administrador",
+      "status": "aprovado",
+      "categoria": "loja",
+      "mensagem": null,
+      "duracaoMs": 75,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/usuarios",
+          "status": 201,
+          "ms": 75,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 201",
+        "✔ mensagem de cadastro",
+        "✔ devolve um _id"
+      ],
+      "explicacao": "Toda loja começa com alguém de crachá. Gero um e-mail único a cada rodada pra nunca esbarrar em lixo de execução anterior."
+    },
+    {
+      "id": "PN-LOJA-002",
+      "nome": "Login do administrador",
+      "status": "aprovado",
+      "categoria": "loja",
+      "mensagem": null,
+      "duracaoMs": 9,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/login",
+          "status": 200,
+          "ms": 9,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 200",
+        "✔ token no formato Bearer"
+      ],
+      "explicacao": "Login com o admin recém-criado. O token sai daqui e vai pra uma variável: as próximas requisições pegam carona nele."
+    },
+    {
+      "id": "PN-LOJA-003",
+      "nome": "Cadastrar um produto com 10 no estoque",
+      "status": "aprovado",
+      "categoria": "loja",
+      "mensagem": null,
+      "duracaoMs": 10,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/produtos",
+          "status": 201,
+          "ms": 10,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 201",
+        "✔ mensagem de cadastro"
+      ],
+      "explicacao": "Coloco 10 unidades de um teclado na prateleira, a R$ 120. Esses números vão ser cobrados lá no caixa."
+    },
+    {
+      "id": "PN-LOJA-004",
+      "nome": "O produto aparece na vitrine do jeito que foi cadastrado",
+      "status": "aprovado",
+      "categoria": "loja",
+      "mensagem": null,
+      "duracaoMs": 8,
+      "chamadas": [
+        {
+          "metodo": "GET",
+          "rota": "/produtos/jW1SyYAhc7JUBXVl",
+          "status": 200,
+          "ms": 8,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 200",
+        "✔ nome igual ao enviado",
+        "✔ preço 120 e estoque 10"
+      ],
+      "explicacao": "Busco o produto pelo ID e confiro nome, preço e estoque. Cadastrar é fácil, quero ver se gravou certo."
+    },
+    {
+      "id": "PN-CLI-001",
+      "nome": "Cadastrar o cliente",
+      "status": "aprovado",
+      "categoria": "cliente",
+      "mensagem": null,
+      "duracaoMs": 8,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/usuarios",
+          "status": 201,
+          "ms": 8,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 201"
+      ],
+      "explicacao": "Um cliente comum, sem crachá de administrador. Ele vai às compras daqui a pouco."
+    },
+    {
+      "id": "PN-CLI-002",
+      "nome": "Senha errada não entra",
+      "status": "aprovado",
+      "categoria": "cliente",
+      "mensagem": null,
+      "duracaoMs": 7,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/login",
+          "status": 401,
+          "ms": 7,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 401",
+        "✔ mensagem de credencial inválida",
+        "✔ nenhum token na resposta"
+      ],
+      "explicacao": "Erro a senha de propósito. A API tem que dizer não sem entregar token de consolação."
+    },
+    {
+      "id": "PN-CLI-003",
+      "nome": "Login do cliente",
+      "status": "aprovado",
+      "categoria": "cliente",
+      "mensagem": null,
+      "duracaoMs": 7,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/login",
+          "status": 200,
+          "ms": 7,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 200",
+        "✔ mensagem de login"
+      ],
+      "explicacao": "Agora com a senha certa. O token do cliente vai pra outra variável, separado do token do admin."
+    },
+    {
+      "id": "PN-CLI-004",
+      "nome": "Cliente não cadastra produto",
+      "status": "aprovado",
+      "categoria": "cliente",
+      "mensagem": null,
+      "duracaoMs": 8,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/produtos",
+          "status": 403,
+          "ms": 8,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 403",
+        "✔ rota exclusiva para administradores"
+      ],
+      "explicacao": "Cliente querendo virar lojista no grito. A API responde 403 e o catálogo fica como estava."
+    },
+    {
+      "id": "PN-CLI-005",
+      "nome": "Sem token, sem carrinho",
+      "status": "aprovado",
+      "categoria": "cliente",
+      "mensagem": null,
+      "duracaoMs": 8,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/carrinhos",
+          "status": 401,
+          "ms": 8,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 401",
+        "✔ mensagem de token ausente"
+      ],
+      "explicacao": "Tento abrir carrinho sem token nenhum. Loja sem porta não é loja."
+    },
+    {
+      "id": "PN-COMP-001",
+      "nome": "Estoque antes da compra",
+      "status": "aprovado",
+      "categoria": "compra",
+      "mensagem": null,
+      "duracaoMs": 6,
+      "chamadas": [
+        {
+          "metodo": "GET",
+          "rota": "/produtos/jW1SyYAhc7JUBXVl",
+          "status": 200,
+          "ms": 6,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 200",
+        "✔ estoque antes: 10"
+      ],
+      "explicacao": "Antes de mexer em qualquer coisa, anoto quanto tem na prateleira. Sem esse número não dá pra provar nada depois."
+    },
+    {
+      "id": "PN-COMP-002",
+      "nome": "Carrinho com 3 teclados",
+      "status": "aprovado",
+      "categoria": "compra",
+      "mensagem": null,
+      "duracaoMs": 12,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/carrinhos",
+          "status": 201,
+          "ms": 12,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 201"
+      ],
+      "explicacao": "O cliente coloca 3 unidades no carrinho. Na ServeRest, o estoque é reservado já aqui."
+    },
+    {
+      "id": "PN-COMP-003",
+      "nome": "O estoque baixou exatamente 3",
+      "status": "aprovado",
+      "categoria": "compra",
+      "mensagem": null,
+      "duracaoMs": 8,
+      "chamadas": [
+        {
+          "metodo": "GET",
+          "rota": "/produtos/jW1SyYAhc7JUBXVl",
+          "status": 200,
+          "ms": 8,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ estoque depois: 7 (antes 10)"
+      ],
+      "explicacao": "Leio o estoque de novo. Tem que ser o de antes menos 3. Nem 2, nem 4."
+    },
+    {
+      "id": "PN-COMP-004",
+      "nome": "O carrinho fecha a conta",
+      "status": "aprovado",
+      "categoria": "compra",
+      "mensagem": null,
+      "duracaoMs": 8,
+      "chamadas": [
+        {
+          "metodo": "GET",
+          "rota": "/carrinhos/HX4vQaITuynpikbC",
+          "status": 200,
+          "ms": 8,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 200",
+        "✔ quantidade total 3",
+        "✔ preço total 360"
+      ],
+      "explicacao": "Busco o carrinho e confiro a matemática: 3 × R$ 120 tem que dar R$ 360. Calculadora não aceita desaforo."
+    },
+    {
+      "id": "PN-COMP-005",
+      "nome": "Segundo carrinho é recusado",
+      "status": "aprovado",
+      "categoria": "compra",
+      "mensagem": null,
+      "duracaoMs": 8,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/carrinhos",
+          "status": 400,
+          "ms": 8,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 400",
+        "✔ mensagem de carrinho único"
+      ],
+      "explicacao": "O mesmo cliente tenta abrir outro carrinho. Regra da casa: um por vez."
+    },
+    {
+      "id": "PN-COMP-006",
+      "nome": "Passa no caixa",
+      "status": "aprovado",
+      "categoria": "compra",
+      "mensagem": null,
+      "duracaoMs": 9,
+      "chamadas": [
+        {
+          "metodo": "DELETE",
+          "rota": "/carrinhos/concluir-compra",
+          "status": 200,
+          "ms": 9,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 200",
+        "✔ registro excluído"
+      ],
+      "explicacao": "Concluo a compra. O carrinho some e o dinheiro (imaginário) entra."
+    },
+    {
+      "id": "PN-COMP-007",
+      "nome": "Depois do caixa, a baixa fica",
+      "status": "aprovado",
+      "categoria": "compra",
+      "mensagem": null,
+      "duracaoMs": 6,
+      "chamadas": [
+        {
+          "metodo": "GET",
+          "rota": "/produtos/jW1SyYAhc7JUBXVl",
+          "status": 200,
+          "ms": 6,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ estoque depois do caixa: 7"
+      ],
+      "explicacao": "Estoque de novo: tem que continuar 3 a menos. Se voltasse, a loja estaria dando teclado de graça."
+    },
+    {
+      "id": "PN-VOLTA-001",
+      "nome": "Carrinho novo com 2 teclados",
+      "status": "aprovado",
+      "categoria": "cancelamento",
+      "mensagem": null,
+      "duracaoMs": 11,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/carrinhos",
+          "status": 201,
+          "ms": 11,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 201"
+      ],
+      "explicacao": "Bateu o arrependimento antes mesmo de pagar. Mas primeiro, o carrinho."
+    },
+    {
+      "id": "PN-VOLTA-002",
+      "nome": "Reservou 2 do estoque",
+      "status": "aprovado",
+      "categoria": "cancelamento",
+      "mensagem": null,
+      "duracaoMs": 6,
+      "chamadas": [
+        {
+          "metodo": "GET",
+          "rota": "/produtos/jW1SyYAhc7JUBXVl",
+          "status": 200,
+          "ms": 6,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ estoque com o carrinho: 5 (antes 7)"
+      ],
+      "explicacao": "Confiro a reserva: 2 a menos na prateleira."
+    },
+    {
+      "id": "PN-VOLTA-003",
+      "nome": "Cancela a compra",
+      "status": "aprovado",
+      "categoria": "cancelamento",
+      "mensagem": null,
+      "duracaoMs": 9,
+      "chamadas": [
+        {
+          "metodo": "DELETE",
+          "rota": "/carrinhos/cancelar-compra",
+          "status": 200,
+          "ms": 9,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 200",
+        "✔ avisa que reabasteceu"
+      ],
+      "explicacao": "Desisto. A API diz que reabasteceu o estoque, mas eu confiro no próximo passo."
+    },
+    {
+      "id": "PN-VOLTA-004",
+      "nome": "O estoque voltou inteiro",
+      "status": "aprovado",
+      "categoria": "cancelamento",
+      "mensagem": null,
+      "duracaoMs": 6,
+      "chamadas": [
+        {
+          "metodo": "GET",
+          "rota": "/produtos/jW1SyYAhc7JUBXVl",
+          "status": 200,
+          "ms": 6,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ estoque devolvido: 7"
+      ],
+      "explicacao": "Voltou exatamente ao saldo de antes do carrinho. Promessa conferida."
+    },
+    {
+      "id": "PN-VOLTA-005",
+      "nome": "Pedir mais do que tem é recusado",
+      "status": "aprovado",
+      "categoria": "cancelamento",
+      "mensagem": null,
+      "duracaoMs": 8,
+      "chamadas": [
+        {
+          "metodo": "POST",
+          "rota": "/carrinhos",
+          "status": 400,
+          "ms": 8,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 400",
+        "✔ quantidade insuficiente"
+      ],
+      "explicacao": "Peço 999 teclados. A API recusa e, mais importante, não reserva nada."
+    },
+    {
+      "id": "PN-FIM-001",
+      "nome": "A lista de produtos segue o contrato",
+      "status": "aprovado",
+      "categoria": "faxina",
+      "mensagem": null,
+      "duracaoMs": 7,
+      "chamadas": [
+        {
+          "metodo": "GET",
+          "rota": "/produtos?_id=jW1SyYAhc7JUBXVl",
+          "status": 200,
+          "ms": 7,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 200",
+        "✔ resposta segue o JSON Schema",
+        "✔ filtro trouxe só o produto da rodada"
+      ],
+      "explicacao": "Valido a resposta com JSON Schema direto no Postman: campos obrigatórios, tipos e nada de campo surpresa."
+    },
+    {
+      "id": "PN-FIM-002",
+      "nome": "Excluir o produto",
+      "status": "aprovado",
+      "categoria": "faxina",
+      "mensagem": null,
+      "duracaoMs": 10,
+      "chamadas": [
+        {
+          "metodo": "DELETE",
+          "rota": "/produtos/jW1SyYAhc7JUBXVl",
+          "status": 200,
+          "ms": 10,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 200",
+        "✔ registro excluído"
+      ],
+      "explicacao": "Hora da faxina: o produto sai da prateleira. Sem carrinho aberto, a API deixa."
+    },
+    {
+      "id": "PN-FIM-003",
+      "nome": "Excluir o cliente",
+      "status": "aprovado",
+      "categoria": "faxina",
+      "mensagem": null,
+      "duracaoMs": 7,
+      "chamadas": [
+        {
+          "metodo": "DELETE",
+          "rota": "/usuarios/6xI6A0BYV3enl5V7",
+          "status": 200,
+          "ms": 7,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 200",
+        "✔ registro excluído"
+      ],
+      "explicacao": "O cliente vai embora. Carrinho já foi concluído, então nada impede."
+    },
+    {
+      "id": "PN-FIM-004",
+      "nome": "Excluir o administrador",
+      "status": "aprovado",
+      "categoria": "faxina",
+      "mensagem": null,
+      "duracaoMs": 8,
+      "chamadas": [
+        {
+          "metodo": "DELETE",
+          "rota": "/usuarios/EhktMtrLAiLivhuz",
+          "status": 200,
+          "ms": 8,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "✔ responde em menos de 1000 ms",
+        "✔ status 200"
+      ],
+      "explicacao": "Por último, quem abriu a loja apaga a luz."
+    },
+    {
+      "id": "PN-FIM-005",
+      "nome": "Não sobrou ninguém",
+      "status": "ignorado",
+      "categoria": "faxina",
+      "mensagem": "requisição pulada nesta rodada",
+      "duracaoMs": 7,
+      "chamadas": [
+        {
+          "metodo": "GET",
+          "rota": "/usuarios/EhktMtrLAiLivhuz",
+          "status": 400,
+          "ms": 7,
+          "fase": "teste"
+        }
+      ],
+      "notas": [
+        "– usuário não encontrado"
+      ],
+      "explicacao": "Procuro o admin de novo. Tem que dar \"Usuário não encontrado\": a rodada não deixa lixo pra próxima."
+    }
+  ]
+}
