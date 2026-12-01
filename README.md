@@ -59,3 +59,8 @@ O `resultado.json` só leva o que a página precisa: ID, nome, status, método, 
 ## A página
 
 Mesmo visual do projeto irmão [O saldo fecha?](https://github.com/felipeccguimaraes003-png/serverest-testes-api-pytest) (pytest), adaptado para o Newman. `?demo=falhas-multiplas`, `?demo=api-fora` e os outros estados de exemplo mostram como a página reage a cada situação sem precisar quebrar a API.
+
+## Projetos irmãos
+
+- [O saldo fecha?](https://github.com/felipeccguimaraes003-png/serverest-testes-api-pytest): 30 testes de API em pytest.
+- [Pode liberar?](https://github.com/felipeccguimaraes003-png/serverest-documentacao-qa): plano de teste, casos, matriz de rastreabilidade e bug reports. Cada requisição daqui está ligada a um caso de lá, e a [página](https://felipeccguimaraes003-png.github.io/serverest-documentacao-qa/) usa a última rodada deste projeto para dizer se pode liberar.
