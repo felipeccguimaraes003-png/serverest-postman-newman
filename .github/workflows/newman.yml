@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       serverest:
-        image: paulogoncalvesbh/serverest:latest
+        image: paulogoncalvesbh/serverest:3.5.0
         ports:
           - 3000:3000
     steps:
@@ -65,7 +65,7 @@ jobs:
       - name: Gerar o resultado.json da página
         if: always()
         env:
-          SERVEREST_VERSAO: ServeRest (Docker, imagem latest)
+          SERVEREST_VERSAO: ServeRest 3.5.0 (Docker)
         run: python tools/newman_para_resultado.py saida/newman.json site/resultado.json
 
       - name: Guardar o site com o resultado

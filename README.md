@@ -2,7 +2,7 @@
 
 **▶ Página do projeto: https://felipeccguimaraes003-png.github.io/serverest-postman-newman/**
 
-Uma coleção do Postman que faz uma compra inteira na loja de estudos [ServeRest](https://serverest.dev): abre a loja, atende o cliente, passa no caixa, se arrepende e faz a faxina. São 26 requisições em ordem, cada uma passando token, ID e estoque para a próxima por variáveis de coleção, com 75 checagens (`pm.test`).
+Uma coleção do Postman que faz uma compra inteira na loja de estudos [ServeRest](https://serverest.dev): abre a loja, atende o cliente, passa no caixa, se arrepende e faz a faxina. São 26 requisições em ordem, cada uma passando token, ID e estoque para a próxima por variáveis de coleção, com 75 checagens (`pm.test`) por rodada: 49 escritas nas requisições e 1 de tempo de resposta no nível da coleção, que roda em cada uma das 26 (49 + 26 = 75).
 
 O Newman roda a mesma coleção no GitHub Actions contra a ServeRest em Docker. A página (pasta `site/`) reproduz a última execução real num visual de video game: cada requisição aparece com método, rota, status, tempo e as checagens, e se alguma quebrar é GAME OVER com o ID do caso.
 
@@ -23,7 +23,7 @@ Em todas as requisições, um script no nível da coleção confere se a respost
 Precisa de Docker Desktop aberto e Git. O Newman roda pelo Docker, então não precisa instalar Node.
 
 ```powershell
-docker run -d --name serverest -p 3000:3000 paulogoncalvesbh/serverest:latest
+docker run -d --name serverest -p 3000:3000 paulogoncalvesbh/serverest:3.5.0
 git clone https://github.com/felipeccguimaraes003-png/serverest-postman-newman.git
 cd serverest-postman-newman
 docker run --rm -v "${PWD}:/etc/newman" dannydainton/htmlextra run postman/serverest.postman_collection.json -e postman/local.postman_environment.json --env-var baseUrl=http://host.docker.internal:3000 -r cli,json,htmlextra --reporter-json-export saida/newman.json --reporter-htmlextra-export saida/relatorio.html

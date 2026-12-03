@@ -86,7 +86,7 @@ export const PROJETO = {
   // Abas (liberadas depois do replay)
   porque: [
     'Testar endpoint solto é fácil. O difícil é a jornada: o token do login tem que servir no carrinho, o ID do produto tem que chegar no caixa e o estoque tem que bater no final.',
-    'Então montei a coleção como uma compra de verdade, em ordem. Cada requisição guarda em variável o que a próxima precisa, e cada uma tem as suas checagens com pm.test.',
+    'Então a coleção foi montada como uma compra de verdade, em ordem. Cada requisição guarda em variável o que a próxima precisa, e cada uma tem as suas checagens com pm.test.',
     'O Newman roda a mesma coleção no terminal e no GitHub Actions. Sem clicar em nada: se a jornada quebrar, o CI fica vermelho e esta página mostra onde.',
   ],
   competencias: ['Postman', 'Newman', 'pm.test / Chai', 'variáveis de coleção', 'JSON Schema', 'Docker', 'GitHub Actions'],
@@ -95,7 +95,7 @@ export const PROJETO = {
     'O Newman roda a coleção em ordem, pasta por pasta: loja, cliente, caixa, arrependimento e faxina.',
     'Cada requisição salva o que importa (token, IDs, estoque) em variáveis de coleção, e a seguinte usa.',
     'Um script no nível da coleção confere em toda requisição se a resposta veio abaixo do limite de tempo do ambiente.',
-    'Um script meu em Python transforma o relatório JSON do Newman no resultado.json que alimenta este replay.',
+    'Um script em Python deste projeto transforma o relatório JSON do Newman no resultado.json que alimenta este replay.',
   ],
   ferramentas: [
     ['Postman', 'Onde a coleção mora e onde dá pra rodar clicando. O ateliê.'],
@@ -129,7 +129,7 @@ export const PROJETO = {
     intro: 'Dá pra rodar de dois jeitos: importando no Postman e clicando em Run, ou no terminal com o Newman (sem instalar Node: vai pelo Docker).',
     requisitos: ['Docker Desktop aberto', 'Git', 'Postman (opcional)'],
     comandos: [
-      ['1. Subir a ServeRest', 'docker run -d --name serverest -p 3000:3000 paulogoncalvesbh/serverest:latest'],
+      ['1. Subir a ServeRest', 'docker run -d --name serverest -p 3000:3000 paulogoncalvesbh/serverest:3.5.0'],
       ['2. Baixar o projeto', `git clone https://github.com/${USUARIO}/${REPO}.git; cd ${REPO}`],
       ['3. Rodar a coleção com o Newman', 'docker run --rm -v "${PWD}:/etc/newman" dannydainton/htmlextra run postman/serverest.postman_collection.json -e postman/local.postman_environment.json --env-var baseUrl=http://host.docker.internal:3000 -r cli,htmlextra --reporter-htmlextra-export saida/relatorio.html'],
       ['4. Ou no Postman', 'Import → postman/serverest.postman_collection.json e postman/local.postman_environment.json → Run collection'],
