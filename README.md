@@ -60,6 +60,10 @@ O `resultado.json` só leva o que a página precisa: ID, nome, status, método, 
 
 Mesmo visual do projeto irmão [O saldo fecha?](https://github.com/felipeccguimaraes003-png/serverest-testes-api-pytest) (pytest), adaptado para o Newman. `?demo=falhas-multiplas`, `?demo=api-fora` e os outros estados de exemplo mostram como a página reage a cada situação sem precisar quebrar a API.
 
+## Como este projeto foi feito
+
+A ideia, o escopo e as decisões são meus: o problema a resolver, o que entra e o que fica de fora, o visual e os critérios de qualidade. O código, os testes e a documentação foram escritos com o Claude, uma IA da Anthropic, a partir das minhas instruções; por isso os commits trazem "Co-Authored-By: Claude". Revisei todo o código e os documentos antes de publicar, pedi correções e apontei defeitos.
+
 ## Projetos irmãos
 
 - [O saldo fecha?](https://github.com/felipeccguimaraes003-png/serverest-testes-api-pytest): 30 testes de API em pytest.
